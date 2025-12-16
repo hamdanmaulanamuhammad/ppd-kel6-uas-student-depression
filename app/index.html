@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<title>Student Depression Prediction Tester</title>
+	<script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="min-h-screen bg-slate-100 py-10">
+	<main class="max-w-3xl mx-auto bg-white shadow-xl rounded-2xl p-8">
+		<header class="mb-8 text-center">
+			<h1 class="text-3xl font-bold text-slate-900">Student Depression Prediction</h1>
+		</header>
+
+		<form id="predictForm" class="space-y-6">
+			<section class="grid grid-cols-1 md:grid-cols-2 gap-6">
+				<label class="flex flex-col text-sm font-medium text-slate-700">Umur
+					<input type="number" name="Age" min="15" max="100" value="20" class="mt-1 rounded-lg border border-slate-300 px-3 py-2" required>
+				</label>
+				<label class="flex flex-col text-sm font-medium text-slate-700">Jenis Kelamin
+					<select name="Gender" class="mt-1 rounded-lg border border-slate-300 px-3 py-2" required>
+						<option value="">Pilih...</option>
+						<option value="Male" selected>Laki-laki</option>
+						<option value="Female">Perempuan</option>
+					</select>
+				</label>
+				<label class="flex flex-col text-sm font-medium text-slate-700">Kota
+					<input type="text" name="City" value="Delhi" class="mt-1 rounded-lg border border-slate-300 px-3 py-2" required>
+				</label>
+				<label class="flex flex-col text-sm font-medium text-slate-700">Profesi
+					<select name="Profession" class="mt-1 rounded-lg border border-slate-300 px-3 py-2" required>
+						<option value="">Pilih...</option>
+						<option value="Student" selected>Student</option>
+						<option value="Working Professional">Working Professional</option>
+						<option value="Other">Other</option>
+					</select>
+				</label>
+			</section>
+
+			<section class="grid grid-cols-1 md:grid-cols-2 gap-6">
+				<label class="flex flex-col text-sm font-medium text-slate-700">Tekanan Akademik (0-5)
+					<input type="number" name="Academic Pressure" min="0" max="5" value="0" class="mt-1 rounded-lg border border-slate-300 px-3 py-2" required>
+				</label>
+				<label class="flex flex-col text-sm font-medium text-slate-700">Kepuasan Belajar (1-5)
+					<input type="number" name="Study Satisfaction" min="1" max="5" value="5" class="mt-1 rounded-lg border border-slate-300 px-3 py-2" required>
+				</label>
+				<label class="flex flex-col text-sm font-medium text-slate-700">Durasi Tidur
+					<select name="Sleep Duration" class="mt-1 rounded-lg border border-slate-300 px-3 py-2" required>
+						<option value="">Pilih...</option>
+						<option value="Less than 5 hours">Kurang dari 5 jam</option>
+						<option value="5-6 hours">5-6 jam</option>
+						<option value="7-8 hours">7-8 jam</option>
+						<option value="More than 8 hours" selected>Lebih dari 8 jam</option>
+					</select>
+				</label>
+				<label class="flex flex-col text-sm font-medium text-slate-700">Kebiasaan Makan
+					<select name="Dietary Habits" class="mt-1 rounded-lg border border-slate-300 px-3 py-2" required>
+						<option value="">Pilih...</option>
+						<option value="Healthy" selected>Healthy</option>
+						<option value="Moderate">Moderate</option>
+						<option value="Unhealthy">Unhealthy</option>
+					</select>
+				</label>
+			</section>
+
+			<section class="grid grid-cols-1 md:grid-cols-2 gap-6">
+				<label class="flex flex-col text-sm font-medium text-slate-700">Jenjang Pendidikan
+					<select name="Degree" class="mt-1 rounded-lg border border-slate-300 px-3 py-2" required>
+						<option value="">Pilih...</option>
+						<option value="Bachelor" selected>Bachelor</option>
+						<option value="Master">Master</option>
+						<option value="PhD">PhD</option>
+					</select>
+				</label>
+				<label class="flex flex-col text-sm font-medium text-slate-700">Jam Belajar / hari
+					<input type="number" name="Study Hours" min="0" max="24" value="10" class="mt-1 rounded-lg border border-slate-300 px-3 py-2" required>
+				</label>
+				<label class="flex flex-col text-sm font-medium text-slate-700">Suicidal Thoughts
+					<select name="Have you ever had suicidal thoughts ?" class="mt-1 rounded-lg border border-slate-300 px-3 py-2" required>
+						<option value="">Pilih...</option>
+						<option value="Yes">Yes</option>
+						<option value="No" selected>No</option>
+					</select>
+				</label>
+				<label class="flex flex-col text-sm font-medium text-slate-700">Stress Finansial (0-5)
+					<input type="number" name="Financial Stress" min="0" max="5" value="0" class="mt-1 rounded-lg border border-slate-300 px-3 py-2" required>
+				</label>
+			</section>
+
+			<label class="flex flex-col text-sm font-medium text-slate-700">Riwayat Penyakit Mental Keluarga
+				<select name="Family History of Mental Illness" class="mt-1 rounded-lg border border-slate-300 px-3 py-2" required>
+					<option value="">Pilih...</option>
+					<option value="Yes">Yes</option>
+					<option value="No" selected>No</option>
+				</select>
+			</label>
+
+			<div class="flex flex-col gap-3 md:flex-row md:items-center">
+				<button type="submit" id="submitBtn" class="flex-1 inline-flex items-center justify-center gap-2 rounded-xl bg-indigo-600 px-6 py-3 font-semibold text-white transition hover:bg-indigo-500">
+					<span>Kirim ke /predict</span>
+				</button>
+				<button type="button" id="resetBtn" class="rounded-xl border border-slate-300 px-6 py-3 text-sm font-semibold text-slate-600 hover:bg-slate-50">Reset</button>
+			</div>
+		</form>
+
+		<section id="resultCard" class="mt-8 hidden rounded-2xl border border-slate-200 bg-slate-50 p-6">
+			<p id="statusLabel" class="text-sm font-semibold uppercase tracking-wider text-slate-500">Menunggu hasil...</p>
+			<h2 id="predictionLabel" class="text-2xl font-bold text-slate-900 mt-2"></h2>
+			<p id="confidenceLabel" class="text-slate-600 mt-1"></p>
+			<div class="mt-6 grid grid-cols-1 md:grid-cols-2 gap-4">
+				<article class="rounded-xl border border-slate-200 bg-white p-4 text-center">
+					<p class="text-xs uppercase text-slate-500 tracking-wider">Tidak Depresi</p>
+					<p id="noDepression" class="text-3xl font-bold text-emerald-600 mt-2">0%</p>
+				</article>
+				<article class="rounded-xl border border-slate-200 bg-white p-4 text-center">
+					<p class="text-xs uppercase text-slate-500 tracking-wider">Depresi</p>
+					<p id="depression" class="text-3xl font-bold text-rose-600 mt-2">0%</p>
+				</article>
+			</div>
+		</section>
+	</main>
+
+	<template id="loaderTemplate">
+		<span class="ml-2 h-4 w-4 animate-spin rounded-full border-2 border-white border-t-transparent"></span>
+	</template>
+
+	<script>
+		const API_URL = 'https://uasppd-kel6.hamdanmm.my.id/predict';
+		const form = document.getElementById('predictForm');
+		const resultCard = document.getElementById('resultCard');
+		const submitBtn = document.getElementById('submitBtn');
+		const resetBtn = document.getElementById('resetBtn');
+
+		resetBtn.addEventListener('click', () => {
+			form.reset();
+			resultCard.classList.add('hidden');
+		});
+
+		form.addEventListener('submit', async (event) => {
+			event.preventDefault();
+			const originalText = submitBtn.textContent;
+			submitBtn.textContent = 'Memproses...';
+			submitBtn.disabled = true;
+
+			const payload = {};
+			const formData = new FormData(form);
+			formData.forEach((value, key) => {
+				if (['Age', 'Academic Pressure', 'Study Satisfaction', 'Study Hours', 'Financial Stress'].includes(key)) {
+					payload[key] = Number(value);
+				} else {
+					payload[key] = value;
+				}
+			});
+
+			try {
+				const response = await fetch(API_URL, {
+					method: 'POST',
+					headers: { 'Content-Type': 'application/json' },
+					body: JSON.stringify(payload)
+				});
+
+				const result = await response.json();
+				if (!result.success) {
+					throw new Error(result.error || 'Request gagal');
+				}
+
+				renderResult(result);
+			} catch (error) {
+				renderResult({
+					success: false,
+					label: 'Terjadi Kesalahan',
+					error: error.message,
+					probability: { tidak_depresi: 0, depresi: 0 },
+					confidence: 0
+				});
+			} finally {
+				submitBtn.textContent = originalText;
+				submitBtn.disabled = false;
+			}
+		});
+
+		function renderResult(result) {
+			resultCard.classList.remove('hidden');
+			document.getElementById('statusLabel').textContent = result.success ? 'Prediksi Berhasil' : 'Prediksi Gagal';
+			document.getElementById('predictionLabel').textContent = result.label || 'Tidak tersedia';
+			document.getElementById('confidenceLabel').textContent = `Confidence: ${(result.confidence * 100).toFixed(1)}%`;
+			document.getElementById('noDepression').textContent = `${((result.probability?.tidak_depresi || 0) * 100).toFixed(1)}%`;
+			document.getElementById('depression').textContent = `${((result.probability?.depresi || 0) * 100).toFixed(1)}%`;
+		}
+	</script>
+</body>
+</html>

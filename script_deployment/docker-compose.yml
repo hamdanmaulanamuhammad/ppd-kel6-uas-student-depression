@@ -1,0 +1,15 @@
+version: '3.8'
+
+services:
+  depression-api:
+    build: .
+    container_name: student-depression-api
+    ports:
+      - "5001:5001"
+    restart: unless-stopped
+
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:5001/health"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
